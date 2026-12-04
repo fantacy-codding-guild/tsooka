@@ -55,111 +55,48 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-5">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="name" className={label}>
-            Full name *
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            required
-            autoComplete="name"
-            placeholder="Your name"
-            className={field}
-          />
-        </div>
-        <div>
-          <label htmlFor="email" className={label}>
-            Email *
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="you@example.com"
-            className={field}
-          />
-        </div>
-        <div>
-          <label htmlFor="phone" className={label}>
-            Phone number
-          </label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            placeholder="+91 98765 43210"
-            className={field}
-          />
-        </div>
-        <div>
-          <label htmlFor="company" className={label}>
-            Company / venue
-          </label>
-          <input
-            id="company"
-            name="company"
-            type="text"
-            autoComplete="organization"
-            placeholder="Bar, cafe, brand or event"
-            className={field}
-          />
-        </div>
-        <div>
-          <label htmlFor="city" className={label}>
-            City
-          </label>
-          <input
-            id="city"
-            name="city"
-            type="text"
-            autoComplete="address-level2"
-            placeholder="Bengaluru"
-            className={field}
-          />
-        </div>
-        <div>
-          <label htmlFor="enquiryType" className={label}>
-            What is this about? *
-          </label>
-          <select
-            id="enquiryType"
-            name="enquiryType"
-            required
-            defaultValue=""
-            className={`${field} [&>option]:text-black`}
-          >
-            <option value="" disabled>
-              Select a topic
-            </option>
-            <option>General question</option>
-            <option>Buy for my venue or store</option>
-            <option>Events and tastings</option>
-            <option>Press and collaborations</option>
-            <option>Feedback</option>
-          </select>
-        </div>
+      <div>
+        <label htmlFor="name" className={label}>
+          Name *
+        </label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          autoComplete="name"
+          placeholder="Your name"
+          className={field}
+        />
       </div>
 
       <div>
-        <label htmlFor="contactMethod" className={label}>
-          Preferred way to reply
+        <label htmlFor="email" className={label}>
+          Email *
         </label>
-        <select
-          id="contactMethod"
-          name="contactMethod"
-          defaultValue="Email"
-          className={`${field} [&>option]:text-black`}
-        >
-          <option>Email</option>
-          <option>Phone call</option>
-          <option>WhatsApp</option>
-        </select>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="you@example.com"
+          className={field}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="phone" className={label}>
+          Phone number
+        </label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          placeholder="+91 98765 43210"
+          className={field}
+        />
       </div>
 
       <div>
@@ -171,19 +108,10 @@ export default function ContactForm() {
           name="message"
           required
           rows={5}
-          placeholder="Tell us how we can help"
+          placeholder="Your message"
           className={field}
         />
       </div>
-
-      <label className="flex items-start gap-3 text-sm text-white/90">
-        <input
-          type="checkbox"
-          name="newsletter"
-          className="mt-1 h-4 w-4 accent-[#ff4fd8]"
-        />
-        Send me news about new flavours and events.
-      </label>
 
       {/* Honeypot for bots: leave empty */}
       <input

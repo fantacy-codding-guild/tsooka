@@ -31,33 +31,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  if (!data.name || !data.email || !data.message || !data.enquiryType) {
+  if (!data.name || !data.email || !data.message) {
     return NextResponse.json(
       { ok: false, error: "Missing required fields" },
       { status: 400 },
     );
   }
 
-  const rows: [string, unknown][] = [
-    ["Name", data.name],
-    ["Email", data.email],
-    ["Phone", data.phone || "-"],
-    ["Company / venue", data.company || "-"],
-    ["City", data.city || "-"],
-    ["Topic", data.enquiryType],
-    ["Preferred reply", data.contactMethod || "Email"],
-    ["Newsletter", data.newsletter ? "Yes" : "No"],
-  ];
-
   const html = `
     <h2>New Tsooka enquiry</h2>
     <table cellpadding="6" style="border-collapse:collapse">
-      ${rows
-        .map(
-          ([k, v]) =>
-            `<tr><td><strong>${k}</strong></td><td>${escapeHtml(v)}</td></tr>`,
-        )
-        .join("")}
+      <tr><td><strong>Name</strong></td><td>${escapeHtml(data.name)}</td></tr>
+      <tr><td><strong>Email</strong></td><td>${escapeHtml(data.email)}</td></tr>
+      <tr><td><strong>Phone</strong></td><td>${escapeHtml(data.phone || "-")}</td></tr>
     </table>
     <h3>Message</h3>
     <p style="white-space:pre-wrap">${escapeHtml(data.message)}</p>
@@ -67,7 +53,7 @@ export async function POST(request: Request) {
     from: process.env.CONTACT_FROM_EMAIL ?? "Tsooka <onboarding@resend.dev>",
     to: [toEmail],
     replyTo: data.email,
-    subject: `Tsooka enquiry: ${data.enquiryType} (${data.name})`,
+    subject: `Tsooka enquiry from ${data.name}`,
     html,
   });
 
