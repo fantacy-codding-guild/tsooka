@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 function escapeHtml(value: unknown) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -12,6 +10,20 @@ function escapeHtml(value: unknown) {
 }
 
 export async function POST(request: Request) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const toEmail = process.env.CONTACT_TO_EMAIL;
+
+  if (!apiKey || !toEmail) {
+    console.error("Missing RESEND_API_KEY or CONTACT_TO_EMAIL");
+    return NextResponse.json(
+      { ok: false, error: "Email is not configured" },
+      { status: 500 },
+    );
+  }
+
+  // Created inside the handler so the build does not need the key
+  const resend = new Resend(apiKey);
+
   const data = await request.json();
 
   // Bots fill the hidden field; pretend success and drop it
@@ -53,7 +65,7 @@ export async function POST(request: Request) {
 
   const { error } = await resend.emails.send({
     from: process.env.CONTACT_FROM_EMAIL ?? "Tsooka <onboarding@resend.dev>",
-    to: [process.env.CONTACT_TO_EMAIL as string],
+    to: [toEmail],
     replyTo: data.email,
     subject: `Tsooka enquiry: ${data.enquiryType} (${data.name})`,
     html,
