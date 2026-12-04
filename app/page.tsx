@@ -16,18 +16,9 @@ export const metadata = {
 export default function Home() {
   return (
     <div className={`${display.className} bg-[#0b0be0] text-white`}>
-      {/* Hero: the illustration fills the first screen */}
-      <header className="relative h-svh min-h-[560px] w-full overflow-hidden">
-        <Image
-          src="/images/tsooka-hero.png"
-          alt="Friends sharing drinks, cards and dancing at a garden party at dusk"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-bottom"
-        />
-
-        <div className="relative z-10 flex flex-col items-center px-6 pt-14 text-center sm:pt-20">
+      {/* Hero: full illustration on mobile, full-screen cover on larger screens */}
+      <header className="relative flex flex-col bg-[#0b0be0] md:h-svh md:min-h-[560px] md:overflow-hidden">
+        <div className="relative z-10 flex flex-col items-center px-6 pb-6 pt-12 text-center md:pb-0 md:pt-20">
           <h1 className="text-[clamp(3.5rem,14vw,9rem)] font-extrabold leading-none tracking-tight text-[#ffe14d]">
             Tsooka
           </h1>
@@ -40,6 +31,17 @@ export default function Home() {
           >
             Get in touch
           </a>
+        </div>
+
+        <div className="relative aspect-[1600/893] w-full [mask-image:linear-gradient(to_bottom,transparent,black_18%)] md:absolute md:inset-0 md:aspect-auto md:[mask-image:none]">
+          <Image
+            src="/images/tsooka-hero.png"
+            alt="Friends sharing drinks, cards and dancing at a garden party at dusk"
+            fill
+            priority
+            sizes="100vw"
+            className="object-contain object-bottom md:object-cover"
+          />
         </div>
       </header>
 
