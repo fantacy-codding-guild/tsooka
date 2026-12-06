@@ -8,11 +8,11 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-svh bg-[#CF100A] px-5 py-10 text-white">
+    <main className="min-h-svh bg-[#02169b] px-5 py-10 text-white">
       <div className="mx-auto max-w-xl">
         <Link
           href="/"
-          className="inline-block text-sm font-semibold underline underline-offset-4 hover:text-[#ffe14d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="inline-block text-sm font-semibold underline underline-offset-4 hover:text-[#ffcc00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           Back to home
         </Link>

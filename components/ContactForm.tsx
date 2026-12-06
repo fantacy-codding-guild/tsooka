@@ -5,7 +5,7 @@ import { useState } from "react";
 type Status = "idle" | "sending" | "success" | "error";
 
 const field =
-  "w-full rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-white placeholder-white/50 outline-none transition focus:border-[#ffe14d] focus:ring-2 focus:ring-[#ffe14d]/60";
+  "w-full rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-white placeholder-white/50 outline-none transition focus:border-[#ffcc00] focus:ring-2 focus:ring-[#ffcc00]/60";
 const label = "mb-1 block text-sm font-semibold text-white";
 
 export default function ContactForm() {
@@ -36,7 +36,7 @@ export default function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-2xl bg-[#ffe14d] p-6 text-[#0b0be0]"
+        className="rounded-2xl bg-[#ffcc00] p-6 text-[#02169b]"
       >
         <p className="text-xl font-bold">Message sent</p>
         <p className="mt-1">
@@ -45,7 +45,7 @@ export default function ContactForm() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-4 rounded-full bg-[#0b0be0] px-5 py-2 font-semibold text-white"
+          className="mt-4 rounded-full bg-[#02169b] px-5 py-2 font-semibold text-white"
         >
           Send another message
         </button>
@@ -132,7 +132,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-full bg-[#ff4fd8] px-8 py-3 text-base font-semibold text-[#0b0be0] transition hover:bg-[#ffe14d] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white disabled:opacity-60"
+        className="rounded-full bg-[#ffcc00] px-8 py-3 text-base font-semibold text-[#02169b] transition hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white disabled:opacity-60"
       >
         {status === "sending" ? "Sending..." : "Send message"}
       </button>

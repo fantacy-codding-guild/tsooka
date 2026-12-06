@@ -1,60 +1,141 @@
-import Image from "next/image";
-import Link from "next/link";
-import { Bricolage_Grotesque } from "next/font/google";
+"use client";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["400", "600", "800"],
-});
+import { useState } from "react";
 
-export const metadata = {
-  title: "Page not found | Tsooka",
-  description: "The page you're looking for isn't here.",
-};
+type Status = "idle" | "sending" | "success" | "error";
 
-export default function NotFound() {
-  return (
-    <main
-      className={`${display.className} flex min-h-screen flex-col bg-[#0b0be0] text-white`}
-    >
-      {/* Message — sits on the same blue as the sky in the illustration */}
-      <section className="flex flex-1 flex-col items-center justify-center px-6 pb-8 pt-16 text-center md:pt-12">
-        <p className="text-[clamp(6rem,22vw,15rem)] font-extrabold leading-none tracking-tight text-[#ffe14d]">
-          404
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold md:text-5xl">
-          This page isn&apos;t on the menu
-        </h1>
-        <p className="mt-4 max-w-md text-base text-white/80 md:text-lg">
-          The link may be broken or the page may have moved. Head back to Tsooka
-          and pour something else.
-        </p>
-        <Link
-          href="/"
-          className="mt-8 rounded-full bg-[#ff4fd8] px-8 py-3 text-base font-semibold text-[#0b0be0] transition hover:bg-[#ffe14d] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white"
-        >
-          Back to home
-        </Link>
-      </section>
+const field =
+  "w-full rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-white placeholder-white/50 outline-none transition focus:border-[#ffcc00] focus:ring-2 focus:ring-[#ffcc00]/60";
+const label = "mb-1 block text-sm font-semibold text-white";
 
-      {/* Illustration — top edge fades into the page background */}
+export default function ContactForm() {
+  const [status, setStatus] = useState<Status>("idle");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("sending");
+
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      form.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  if (status === "success") {
+    return (
       <div
-        className="relative aspect-[1600/893] w-full min-h-[260px]"
-        style={{
-          maskImage: "linear-gradient(to bottom, transparent 0%, black 22%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0%, black 22%)",
-        }}
+        role="status"
+        className="rounded-2xl bg-[#ffcc00] p-6 text-[#02169b]"
       >
-        <Image
-          src="/images/tsooka-hero.png"
-          alt="Friends sharing drinks, cards and dancing at a garden party at dusk"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-bottom"
+        <p className="text-xl font-bold">Message sent</p>
+        <p className="mt-1">
+          Thanks for reaching out. We&apos;ll get back to you soon.
+        </p>
+        <button
+          type="button"
+          onClick={() => setStatus("idle")}
+          className="mt-4 rounded-full bg-[#02169b] px-5 py-2 font-semibold text-white"
+        >
+          Send another message
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="grid gap-5">
+      <div>
+        <label htmlFor="name" className={label}>
+          Name *
+        </label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          autoComplete="name"
+          placeholder="Your name"
+          className={field}
         />
       </div>
-    </main>
+
+      <div>
+        <label htmlFor="email" className={label}>
+          Email *
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="you@example.com"
+          className={field}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="phone" className={label}>
+          Phone number
+        </label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          placeholder="+91 98765 43210"
+          className={field}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="message" className={label}>
+          Message *
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          rows={5}
+          placeholder="Your message"
+          className={field}
+        />
+      </div>
+
+      {/* Honeypot for bots: leave empty */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden
+      />
+
+      {status === "error" && (
+        <p role="alert" className="rounded-xl bg-red-600 px-4 py-3">
+          Something went wrong and your message was not sent. Please try again.
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="rounded-full bg-[#ffcc00] px-8 py-3 text-base font-semibold text-[#02169b] transition hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white disabled:opacity-60"
+      >
+        {status === "sending" ? "Sending..." : "Send message"}
+      </button>
+    </form>
   );
 }
